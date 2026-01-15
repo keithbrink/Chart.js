@@ -2233,6 +2233,13 @@ const useOffsetPos = (x, y, target)=>(x > 0 || y > 0) && (!target || !target.sha
         return event;
     }
     const { canvas, currentDevicePixelRatio } = chart;
+    // Guard against null canvas to prevent ownerDocument crash
+    if (!canvas) {
+        return {
+            x: 0,
+            y: 0
+        };
+    }
     const style = getComputedStyle(canvas);
     const borderBox = style.boxSizing === 'border-box';
     const paddings = getPositionedStyle(style, 'padding');
@@ -2278,6 +2285,13 @@ function getContainerSize(canvas, width, height) {
 const round1 = (v)=>Math.round(v * 10) / 10;
 // eslint-disable-next-line complexity
 function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
+    // Guard against null canvas to prevent ownerDocument crash
+    if (!canvas) {
+        return {
+            width: 0,
+            height: 0
+        };
+    }
     const style = getComputedStyle(canvas);
     const margins = getPositionedStyle(style, 'margin');
     const maxWidth = parseMaxStyle(style.maxWidth, canvas, 'clientWidth') || INFINITY;
