@@ -25,7 +25,8 @@ const plugins = (minify) =>
         parser: {
           syntax: 'typescript'
         },
-        target: 'es2022'
+        target: 'es2022',
+        baseUrl: process.cwd()
       },
       module: {
         type: 'es6'
